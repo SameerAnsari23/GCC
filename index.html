@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru GCC Career Compass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral Harmony -->
+    <!-- Application Structure Plan: A single-page dashboard with a sticky top navigation allows users to explore the report's content thematically rather than linearly. This structure breaks down the dense information into logical, digestible sections (Overview, Opportunity, Compensation, Growth, Lifestyle, Verdict), facilitating a user-driven journey. Key data is surfaced through interactive charts and cards, enabling quick comprehension and comparison, which is more effective for data exploration than a static text document. -->
+    <!-- Visualization & Content Choices:
+        - GCC City Share: Goal: Compare. Viz: Donut Chart. Interaction: Hover tooltips. Justification: Effective for showing part-to-whole distribution of GCCs across India. Library: Chart.js.
+        - In-Demand Skills: Goal: Compare. Viz: Horizontal Bar Chart. Interaction: Hover tooltips. Justification: Clearly displays and compares demand percentages for skills with long text labels. Library: Chart.js.
+        - Job Role Demand: Goal: Compare change. Viz: Grouped Bar Chart. Interaction: Hover tooltips. Justification: Directly compares current vs. future projected demand for top roles. Library: Chart.js.
+        - Salary Increments: Goal: Compare. Viz: Bar Chart. Interaction: Hover tooltips. Justification: Standard and effective for comparing average increments across different cities. Library: Chart.js.
+        - Revenue Growth: Goal: Show change. Viz: Line Chart. Interaction: Hover tooltips. Justification: Best method to visualize trends and projections over time. Library: Chart.js.
+        - Lifestyle Pros/Cons: Goal: Organize/Inform. Viz: Two-column HTML layout with Unicode icons. Interaction: None. Justification: Simple, clear, and scannable presentation of qualitative information. Method: HTML/Tailwind.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcfb;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        nav a {
+            transition: color 0.3s ease;
+        }
+        .nav-active {
+            color: #c2410c;
+            font-weight: 600;
+        }
+        .card {
+            background-color: #fff;
+            border: 1px solid #f0e9e4;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -4px rgba(0,0,0,0.07);
+        }
+    </style>
+</head>
+<body class="bg-orange-50/50">
+
+    <header class="text-center py-12 px-4 bg-white border-b border-orange-200/80">
+        <h1 class="text-4xl md:text-5xl font-bold text-orange-900">Bengaluru GCC Career Compass</h1>
+        <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">An interactive guide for professionals considering a career in Bengaluru's thriving Global Capability Center ecosystem.</p>
+    </header>
+
+    <nav id="navbar" class="sticky top-0 bg-white/80 backdrop-blur-lg z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-center space-x-4 md:space-x-8 py-4 overflow-x-auto">
+                <a href="#overview" class="nav-link text-slate-700 hover:text-orange-600 font-medium whitespace-nowrap px-2 py-1">Overview</a>
+                <a href="#opportunity" class="nav-link text-slate-700 hover:text-orange-600 font-medium whitespace-nowrap px-2 py-1">Opportunity</a>
+                <a href="#compensation" class="nav-link text-slate-700 hover:text-orange-600 font-medium whitespace-nowrap px-2 py-1">Compensation</a>
+                <a href="#growth" class="nav-link text-slate-700 hover:text-orange-600 font-medium whitespace-nowrap px-2 py-1">Growth</a>
+                <a href="#lifestyle" class="nav-link text-slate-700 hover:text-orange-600 font-medium whitespace-nowrap px-2 py-1">Lifestyle</a>
+                <a href="#verdict" class="nav-link text-slate-700 hover:text-orange-600 font-medium whitespace-nowrap px-2 py-1">Verdict</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8">
+        
+        <section id="overview" class="py-16">
+            <h2 class="text-3xl font-bold text-center text-orange-800 mb-4">The Epicenter of India's GCC Revolution</h2>
+            <p class="text-center max-w-4xl mx-auto text-slate-600 mb-12">
+                Bengaluru's dominance in the GCC sector is the result of a mature, self-sustaining ecosystem. The city offers an unparalleled concentration of talent, innovation, and global companies, making it a fertile ground for career growth. This section provides a high-level overview of why Bengaluru stands out as the undisputed GCC capital.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 text-center">
+                <div class="card p-6">
+                    <div class="text-5xl font-bold text-orange-600">550+</div>
+                    <div class="mt-2 text-lg text-slate-700">Global Capability Centers</div>
+                </div>
+                <div class="card p-6">
+                    <div class="text-5xl font-bold text-orange-600">~37%</div>
+                    <div class="mt-2 text-lg text-slate-700">Share of all GCCs in India</div>
+                </div>
+                <div class="card p-6">
+                    <div class="text-5xl font-bold text-orange-600">500k+</div>
+                    <div class="mt-2 text-lg text-slate-700">Professionals Employed in GCCs</div>
+                </div>
+            </div>
+            <div class="card p-4 md:p-8">
+                <h3 class="text-2xl font-bold text-center text-orange-800 mb-2">GCC Distribution Across Indian Cities</h3>
+                 <p class="text-center text-slate-500 mb-6">Bengaluru commands the lion's share of India's GCC landscape.</p>
+                <div class="chart-container">
+                    <canvas id="cityShareChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="opportunity" class="py-16">
+            <h2 class="text-3xl font-bold text-center text-orange-800 mb-4">The Job Market: Skills & Roles in Demand</h2>
+            <p class="text-center max-w-4xl mx-auto text-slate-600 mb-12">
+                Bengaluru's GCCs have evolved from support functions to strategic hubs driving global innovation. This section explores the specific technical skills and job roles that are currently in high demand and are projected to shape the future of the industry.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-4 md:p-8">
+                    <h3 class="text-2xl font-bold text-center text-orange-800 mb-2">Top In-Demand Technical Skills</h3>
+                    <p class="text-center text-slate-500 mb-6">Percentage share of hiring demand for key digital skills in Bengaluru GCCs.</p>
+                    <div class="chart-container h-[400px] md:h-[500px]">
+                        <canvas id="skillsDemandChart"></canvas>
+                    </div>
+                </div>
+                <div class="card p-4 md:p-8">
+                    <h3 class="text-2xl font-bold text-center text-orange-800 mb-2">Top Job Roles: Present & Future</h3>
+                    <p class="text-center text-slate-500 mb-6">Comparing hiring growth trends now vs. projected high-demand roles by 2030.</p>
+                    <div class="chart-container h-[400px] md:h-[500px]">
+                        <canvas id="rolesDemandChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="compensation" class="py-16">
+            <h2 class="text-3xl font-bold text-center text-orange-800 mb-4">Salaries & Increments</h2>
+            <p class="text-center max-w-4xl mx-auto text-slate-600 mb-12">
+                Reflecting the high demand for talent, Bengaluru's GCCs offer highly competitive compensation packages and lead the country in annual salary increments. Explore the typical salary ranges and growth potential you can expect.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-4 md:p-8">
+                    <h3 class="text-2xl font-bold text-center text-orange-800 mb-6">Average Salary Ranges (Per Annum)</h3>
+                    <div class="flex justify-center mb-6">
+                        <div class="inline-flex rounded-md shadow-sm" role="group">
+                            <button type="button" data-level="fresher" class="salary-btn bg-orange-600 text-white px-4 py-2 text-sm font-medium border border-orange-600 rounded-l-lg hover:bg-orange-700">
+                                Fresher
+                            </button>
+                            <button type="button" data-level="mid" class="salary-btn px-4 py-2 text-sm font-medium text-gray-900 bg-white border-t border-b border-gray-200 hover:bg-gray-100 hover:text-orange-700">
+                                Mid-Level
+                            </button>
+                            <button type="button" data-level="senior" class="salary-btn px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-r-md hover:bg-gray-100 hover:text-orange-700">
+                                Senior
+                            </button>
+                        </div>
+                    </div>
+                    <div id="salaryDisplay" class="text-center">
+                        <div class="text-4xl font-bold text-orange-600">₹8L - ₹18L</div>
+                        <div class="mt-2 text-slate-600">Experience: 0-3 Years</div>
+                        <p class="mt-4 text-sm text-slate-500 max-w-sm mx-auto">For premium roles in AI/ML from top-tier colleges, this can go up to ₹25 Lakhs.</p>
+                    </div>
+                </div>
+                <div class="card p-4 md:p-8">
+                     <h3 class="text-2xl font-bold text-center text-orange-800 mb-2">Average Annual Salary Increments</h3>
+                     <p class="text-center text-slate-500 mb-6">Bengaluru consistently offers the highest salary hikes compared to other major cities.</p>
+                    <div class="chart-container">
+                        <canvas id="incrementChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="growth" class="py-16">
+            <h2 class="text-3xl font-bold text-center text-orange-800 mb-4">Economic Impact & Future Growth</h2>
+            <p class="text-center max-w-4xl mx-auto text-slate-600 mb-12">
+                The financial engine of Bengaluru's GCCs is robust and expanding, promising long-term stability and growth. This section highlights the impressive revenue contributions and future projections for the sector.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-3 card p-4 md:p-8">
+                    <h3 class="text-2xl font-bold text-center text-orange-800 mb-2">India's GCC Market Revenue Growth</h3>
+                    <p class="text-center text-slate-500 mb-6">Projected to more than double by 2030, with Bengaluru retaining its ~40% share.</p>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 card p-4 md:p-8">
+                    <h3 class="text-2xl font-bold text-center text-orange-800 mb-6">Fastest-Growing Sectors</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-orange-100 rounded-lg mr-4">
+                                <span class="text-2xl">🚗</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800">Automotive & Manufacturing</div>
+                                <div class="text-orange-600 font-semibold">~15% CAGR</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="p-3 bg-orange-100 rounded-lg mr-4">
+                                <span class="text-2xl">❤️</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800">Healthcare & Pharma</div>
+                                <div class="text-orange-600 font-semibold">~14% CAGR</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="p-3 bg-orange-100 rounded-lg mr-4">
+                                <span class="text-2xl">🛒</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800">Retail & CPG</div>
+                                <div class="text-orange-600 font-semibold">~12% CAGR</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="lifestyle" class="py-16">
+            <h2 class="text-3xl font-bold text-center text-orange-800 mb-4">The Employee Experience: Pros vs. Cons</h2>
+            <p class="text-center max-w-4xl mx-auto text-slate-600 mb-12">
+                A holistic view requires balancing the immense career advantages with the practical realities of living in Bengaluru. Here's a look at the key factors that will influence your day-to-day life in the city.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-green-700 mb-6 text-center">Advantages ✅</h3>
+                    <ul class="space-y-4 text-slate-600">
+                        <li class="flex"><span class="mr-3">🚀</span><div><strong class="text-slate-800">Accelerated Career Growth:</strong> Structured paths to global leadership roles.</div></li>
+                        <li class="flex"><span class="mr-3">🌍</span><div><strong class="text-slate-800">Global Exposure:</strong> Work with diverse, cross-functional teams from around the world.</div></li>
+                        <li class="flex"><span class="mr-3">🧠</span><div><strong class="text-slate-800">Continuous Skill Building:</strong> Heavy investment in training on cutting-edge tech.</div></li>
+                        <li class="flex"><span class="mr-3">🤝</span><div><strong class="text-slate-800">Unparalleled Networking:</strong> Access to a vast community of tech professionals and events.</div></li>
+                        <li class="flex"><span class="mr-3">💡</span><div><strong class="text-slate-800">Startup Ecosystem Access:</strong> Proximity to a vibrant startup culture fosters innovation.</div></li>
+                    </ul>
+                </div>
+                <div class="card p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-red-700 mb-6 text-center">Disadvantages ⚠️</h3>
+                    <ul class="space-y-4 text-slate-600">
+                        <li class="flex"><span class="mr-3">💸</span><div><strong class="text-slate-800">High Cost of Living:</strong> Rent and daily expenses are among the highest in India.</div></li>
+                        <li class="flex"><span class="mr-3">🚗</span><div><strong class="text-slate-800">Infamous Traffic:</strong> Long commute times can significantly impact work-life balance.</div></li>
+                        <li class="flex"><span class="mr-3">🔥</span><div><strong class="text-slate-800">Intense Competition:</strong> The talent pool is vast and highly competitive.</div></li>
+                        <li class="flex"><span class="mr-3">⏰</span><div><strong class="text-slate-800">Work-Life Balance:</strong> Working across time zones can sometimes lead to stretched hours.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="verdict" class="py-16">
+            <div class="card p-8 md:p-12 text-center bg-orange-800 text-white">
+                <h2 class="text-3xl font-bold mb-4">Final Verdict: Is It Worth the Move?</h2>
+                <p class="text-lg text-orange-100 max-w-4xl mx-auto mb-8">
+                    From a purely career-centric perspective, the answer is a resounding <strong class="text-2xl text-white underline">YES</strong>. Despite the challenges of high living costs and traffic, the professional advantages that Bengaluru offers are unparalleled in India. The concentration of high-value work, competitive salaries, and global exposure create a powerful engine for career acceleration.
+                </p>
+                <div class="bg-white/10 p-6 rounded-lg max-w-2xl mx-auto">
+                    <h4 class="font-semibold text-xl mb-2">Highly Recommended For:</h4>
+                    <p class="text-orange-200">Ambitious professionals aiming to work on cutting-edge technology, build a global career, and thrive in a dynamic, competitive environment.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 border-t border-orange-200/80">
+        <p class="text-slate-500">Interactive Report generated from market research data.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const salaryData = {
+                fresher: { range: '₹8L - ₹18L', experience: '0-3 Years', note: 'For premium roles in AI/ML from top-tier colleges, this can go up to ₹25 Lakhs.' },
+                mid: { range: '₹20L - ₹45L', experience: '4-9 Years', note: 'Lead and architect roles typically fall into this bracket.' },
+                senior: { range: '₹50L - ₹1Cr+', experience: '10+ Years', note: 'Principal architects and directors can command salaries at the higher end, often with stock options.' }
+            };
+
+            const salaryDisplay = document.getElementById('salaryDisplay');
+            const salaryButtons = document.querySelectorAll('.salary-btn');
+
+            salaryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    salaryButtons.forEach(btn => {
+                        btn.classList.remove('bg-orange-600', 'text-white');
+                        btn.classList.add('bg-white', 'text-gray-900', 'border-gray-200');
+                    });
+                    button.classList.add('bg-orange-600', 'text-white');
+                    button.classList.remove('bg-white', 'text-gray-900');
+
+                    const level = button.dataset.level;
+                    const data = salaryData[level];
+                    salaryDisplay.innerHTML = `
+                        <div class="text-4xl font-bold text-orange-600">${data.range}</div>
+                        <div class="mt-2 text-slate-600">Experience: ${data.experience}</div>
+                        <p class="mt-4 text-sm text-slate-500 max-w-sm mx-auto">${data.note}</p>
+                    `;
+                });
+            });
+
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            color: '#475569',
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#333',
+                        titleFont: { size: 14, family: "'Inter', sans-serif" },
+                        bodyFont: { size: 12, family: "'Inter', sans-serif" },
+                        padding: 10,
+                        cornerRadius: 4,
+                        displayColors: true,
+                        boxPadding: 4
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#64748b' },
+                        grid: { display: false }
+                    },
+                    y: {
+                        ticks: { color: '#64748b' },
+                        grid: { color: '#e2e8f0' }
+                    }
+                }
+            };
+            
+            new Chart(document.getElementById('cityShareChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Bengaluru', 'Hyderabad', 'Pune', 'Chennai', 'Gurgaon', 'Others'],
+                    datasets: [{
+                        label: 'GCC Share %',
+                        data: [37, 15, 12, 9, 8, 19],
+                        backgroundColor: ['#ea580c', '#f97316', '#fb923c', '#fdba74', '#fed7aa', '#fff7ed'],
+                        borderColor: '#fdfcfb',
+                        borderWidth: 4,
+                        hoverOffset: 10
+                    }]
+                },
+                options: { ...chartOptions, scales: {} }
+            });
+
+            new Chart(document.getElementById('skillsDemandChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['AI & Machine Learning', 'Full-Stack & Prod Eng.', 'Data Science & Analytics', 'Cloud Computing', 'Cybersecurity', 'Intelligent Automation'],
+                    datasets: [{
+                        label: 'Demand Share %',
+                        data: [22, 20, 18, 15, 12, 8],
+                        backgroundColor: '#fdba74',
+                        borderColor: '#f97316',
+                        borderWidth: 2,
+                        borderRadius: 4
+                    }]
+                },
+                options: { ...chartOptions, indexAxis: 'y', plugins: { legend: { display: false } } }
+            });
+
+            new Chart(document.getElementById('rolesDemandChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['AI/ML Engineer', 'Data Scientist', 'Cloud Architect', 'Cybersecurity', 'Full-Stack Dev'],
+                    datasets: [
+                        {
+                            label: 'Current Hiring Growth %',
+                            data: [25, 20, 18, 15, 14],
+                            backgroundColor: '#fb923c',
+                            borderColor: '#f97316',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Future Demand (2030)',
+                            data: [28, 22, 17, 26, 15],
+                            backgroundColor: '#c2410c',
+                            borderColor: '#9a3412',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: chartOptions
+            });
+
+            new Chart(document.getElementById('incrementChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Bengaluru', 'Hyderabad', 'Pune', 'Chennai/Gurgaon'],
+                    datasets: [{
+                        label: 'Average Increment %',
+                        data: [10.2, 9.7, 9.5, 9.2],
+                        backgroundColor: ['#ea580c', '#fb923c', '#fdba74', '#fed7aa'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { ...chartOptions, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, suggestedMax: 12, ticks: { callback: (value) => value + '%' } } } }
+            });
+
+            new Chart(document.getElementById('revenueChart'), {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2023', '2025 (Proj.)', '2030 (Proj.)'],
+                    datasets: [{
+                        label: 'India GCC Revenue ($ Billion)',
+                        data: [36, 46, 60, 100],
+                        borderColor: '#ea580c',
+                        backgroundColor: 'rgba(234, 88, 12, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#ea580c',
+                        pointBorderColor: '#fff',
+                        pointHoverRadius: 7,
+                        pointRadius: 5
+                    }]
+                },
+                options: { ...chartOptions, scales: { y: { ticks: { callback: (value) => '$' + value + 'B' } } } }
+            });
+
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.onscroll = () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('nav-active');
+                    }
+                });
+            };
+        });
+    </script>
+</body>
+</html>
